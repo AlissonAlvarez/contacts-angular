@@ -1,0 +1,36 @@
+<header class="header">
+  
+  <div class="header__title">
+    Contactos
+  </div>
+
+  <div class="header__search">
+    <input
+      class="search-input"
+      type="text"
+      placeholder="Buscar contactos..."
+      [value]="searchQuery"
+      (input)="onSearchChange($event)"
+    />
+  </div>
+  
+  <app-button
+    variant="primary"
+    (onClick)="create.emit()"
+    title="Nuevo Contacto"
+  >
+    <span class="button-icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+      >
+        <line x1="12" y1="6" x2="12" y2="18" />
+        <line x1="6" y1="12" x2="18" y2="12" />
+      </svg>
+    </span>
+    <span class="button-text">Nuevo</span>
+  </app-button>
+
+</header>

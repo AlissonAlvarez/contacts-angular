@@ -1,0 +1,86 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "Juan",
+      "lastname": "Pérez",
+      "email": "juan.perez@corporativagroup.com",
+      "phones": ["+57 300 123 4567", "+57 301 987 6543"],
+      "createdAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "María",
+      "lastname": "García",
+      "email": "maria.garcia@innovatechsolutions.com",
+      "phones": ["+57 302 555 8901"],
+      "createdAt": "2024-01-16T14:45:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Carlos",
+      "lastname": "López",
+      "email": "carlos.lopez@globalservices.co",
+      "phones": ["+57 310 456 7890", "+57 311 234 5678"],
+      "createdAt": "2024-01-17T09:15:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Ana",
+      "lastname": "Martínez",
+      "email": "ana.martinez@executivepartners.com",
+      "phones": ["+57 305 789 1234"],
+      "createdAt": "2024-01-18T16:20:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Sophie",
+      "lastname": "Dubois",
+      "email": "sophie.dubois@parisconsulting.fr",
+      "phones": ["+33 6 12 34 56 78"],
+      "createdAt": "2024-01-19T11:10:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Liam",
+      "lastname": "Anderson",
+      "email": "liam.anderson@northbridgecorp.com",
+      "phones": ["+1 202 555 0147"],
+      "createdAt": "2024-01-20T08:50:00Z"
+    },
+    {
+      "id": 7,
+      "name": "Emma",
+      "lastname": "Wilson",
+      "email": "emma.wilson@londonenterprise.uk",
+      "phones": ["+44 7700 900123"],
+      "createdAt": "2024-01-21T13:25:00Z"
+    },
+    {
+      "id": 8,
+      "name": "Kenji",
+      "lastname": "Tanaka",
+      "email": "kenji.tanaka@tokyodigital.jp",
+      "phones": ["+81 90 1234 5678"],
+      "createdAt": "2024-01-22T07:40:00Z"
+    },
+    {
+      "id": 9,
+      "name": "Isabella",
+      "lastname": "Rossi",
+      "email": "isabella.rossi@mediterraneagroup.it",
+      "phones": ["+39 347 123 4567"],
+      "createdAt": "2024-01-23T15:05:00Z"
+    },
+    {
+      "id": 10,
+      "name": "Lucas",
+      "lastname": "Silva",
+      "email": "lucas.silva@saopaulotech.com",
+      "phones": ["+55 11 91234 5678"],
+      "createdAt": "2024-01-24T18:30:00Z"
+    }
+  ],
+  "message": "Contactos cargados exitosamente"
+}

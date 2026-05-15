@@ -1,0 +1,21 @@
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.phone-input-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.delete-icon {
+  width: 18px;
+  height: 18px;
+}
+
+:host {
+  display: block;
+  width: 100%;
+}

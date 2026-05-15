@@ -1,0 +1,40 @@
+<aside class="sidebar">
+
+  <div *ngIf="state === 'loading'" class="state-container">
+    <div class="spinner"></div>
+    <p class="state-text">Cargando contactos...</p>
+  </div>
+
+  <div *ngIf="state === 'empty'" class="state-container">
+    <p class="state-text">No hay contactos</p>
+    <p class="state-sub">
+      Agrega tu primer contacto
+    </p>
+
+    <app-button
+      variant="primary"
+      (onClick)="create.emit()"
+    >
+      Nuevo Contacto
+    </app-button>
+  </div>
+
+  <div *ngIf="state === 'error'" class="state-container">
+    <p class="state-text state-text--error">
+      Error al cargar contactos
+    </p>
+
+    <p class="state-sub">
+      {{ error }}
+    </p>
+  </div>
+
+  <app-list
+    *ngIf="state === 'success'"
+    [contacts]="contacts"
+    [activeContactId]="activeContactId"
+    [searchQuery]="searchQuery"
+    (select)="select.emit($event)"
+    (menuClick)="menuClick.emit($event)"
+  />
+</aside>

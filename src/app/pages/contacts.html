@@ -1,0 +1,41 @@
+<div class="app-shell">
+  <app-header
+    [searchQuery]="searchQuery()"
+    (searchChange)="onSearchChange($event)"
+    (create)="openCreate()"
+  />
+
+  <div class="app-body">
+    <app-sidebar
+      [contacts]="filtered()"
+      [state]="appState()"
+      [error]="appError() ?? ''"
+      [activeContactId]="selectedContact()?.id ?? null"
+      [searchQuery]="searchQuery()"
+      (select)="openView($event)"
+      (menuClick)="onMenuClick($event)"
+      (create)="openCreate()"
+    />
+  </div>
+
+  <div
+    *ngIf="activePanel() === 'create' || activePanel() === 'edit'"
+    class="modal-overlay"
+  >
+    <app-form
+      [contact]="selectedContact()"
+      [mode]="formMode"
+      (saved)="onSave($event)"
+      (cancelled)="closePanel()"
+    />
+  </div>
+
+  <app-container
+    *ngIf="activePanel() === 'view'"
+    [activePanel]="activePanel()"
+    [selectedContact]="selectedContact()"
+    [detailAvatarColor]="detailAvatarColor"
+    (edit)="openEdit($event)"
+    (close)="closePanel()"
+  />
+</div>

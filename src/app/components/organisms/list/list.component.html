@@ -1,0 +1,59 @@
+<div class="contact-table-wrapper">
+
+  <table class="contact-table" *ngIf="contacts.length > 0; else emptyState">    
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Teléfonos</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let contact of contacts; trackBy: trackById"
+        [class.contact-table__row--active]="activeContactId === contact.id" (click)="select.emit(contact)">
+        <td>{{ contact.id }}</td>
+        <td>
+          <div class="contact-cell-name">
+            <span class="contact-cell-avatar" [style.background]="getAvatarColor(contact)">
+              {{ contact.name[0] }}{{ contact.lastname[0] }}
+            </span>
+            <span>
+              <strong>{{ contact.name }} {{ contact.lastname }}</strong>
+            </span>
+          </div>
+        </td>
+        <td>{{ contact.email }}</td>
+        <td>
+          <div class="contact-phone-badges">
+            <span *ngFor="let phone of contact.phones; let i = index" class="contact-phone-tag"
+              [style.background]="getPhoneTagColor(phone, i)">
+              {{ phone }}
+            </span>
+          </div>
+        </td>
+        <td>
+          <button type="button" class="contact-action" (click)="$event.stopPropagation(); menuClick.emit(contact)"
+            title="Editar contacto">
+            ✎
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #emptyState>
+    <div class="no-results" *ngIf="searchQuery; else noContacts">
+      Sin resultados para "{{ searchQuery }}"
+    </div>
+
+    <ng-template #noContacts>
+      <div class="no-results">
+        No hay contactos.
+      </div>
+    </ng-template>
+  </ng-template>
+
+</div>

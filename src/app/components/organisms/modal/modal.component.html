@@ -1,0 +1,45 @@
+<main class="container">
+  <section *ngIf="activePanel === 'view' && selectedContact" class="detail-panel">
+    <div class="detail-header">
+
+      <div class="detail-avatar" [style.background]="detailAvatarColor">
+        {{ selectedContact.name[0] }}
+        {{ selectedContact.lastname[0] }}
+      </div>
+
+      <div>
+        <p class="detail-name">
+          {{ selectedContact.name }}
+          {{ selectedContact.lastname }}
+        </p>
+
+        <p class="detail-email">
+          {{ selectedContact.email }}
+        </p>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <span class="detail-label">Teléfonos</span>
+
+      <ng-container *ngFor="let phone of selectedContact.phones">
+        <p class="detail-phone">
+          {{ phone }}
+        </p>
+      </ng-container>
+    </div>
+
+    <div class="detail-actions">
+
+      <button class="btn btn--primary" type="button" (click)="edit.emit(selectedContact)">
+        Editar
+      </button>
+
+      <button class="btn btn--danger" type="button" (click)="close.emit()">
+        Cerrar
+      </button>
+
+    </div>
+  </section>
+
+</main>

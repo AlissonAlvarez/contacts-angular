@@ -1,0 +1,70 @@
+<div class="form-panel">
+  <div class="form-panel__header">
+    <h2 class="form-panel__title">
+      <span class="form-title-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
+      {{ title }}
+    </h2>
+    <span *ngIf="mode === 'edit'" class="badge badge--editing">Editando</span>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+    <div class="form-row">
+      <app-form-field
+        label="Nombre"
+        [errorMessage]="fieldError('name') || ''"
+        [hasError]="!!fieldError('name')"
+      >
+        <app-input formControlName="name" placeholder="Carlos"></app-input>
+      </app-form-field>
+
+      <app-form-field
+        label="Apellido"
+        [errorMessage]="fieldError('lastname') || ''"
+        [hasError]="!!fieldError('lastname')"
+      >
+        <app-input formControlName="lastname" placeholder="Medina"></app-input>
+      </app-form-field>
+    </div>
+
+    <app-form-field
+      label="Correo electrónico"
+      [errorMessage]="fieldError('email') || ''"
+      [hasError]="!!fieldError('email')"
+    >
+      <app-input type="email" formControlName="email" placeholder="carlos@gmail.com"></app-input>
+    </app-form-field>
+
+    <div class="form-section">
+      <div formArrayName="phones" class="phones-list">
+        <app-phone-input
+          *ngFor="let phone of phones.controls; let i = index"
+          [control]="getPhoneControl(i)"
+          [canRemove]="phones.length > 1"
+          [errorMessage]="phoneError(i) || ''"
+          [hasError]="!!phoneError(i)"
+          (remove)="removePhone(i)"
+        />
+      </div>
+
+      <app-button variant="text" type="button" (onClick)="addPhone()">
+        Agregar teléfono
+      </app-button>
+    </div>
+
+    <div class="form-actions">
+      <app-button variant="danger-text" type="button" (onClick)="cancel()">
+        Cancelar
+      </app-button>
+      <div class="form-actions__right">
+        <app-button variant="success" type="submit">
+          Guardar Cambios
+        </app-button>
+      </div>
+    </div>
+  </form>
+</div>

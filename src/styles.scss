@@ -1,1 +1,75 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #170c79;
+  --primary-hover: #eaecf8;
+
+  --success: #56b6c6;
+  --warning: #d6b56d;
+  --danger: #d9534f;
+
+  --text-dark: #170c79;
+  --text-muted: #5f6b7a;
+
+  --border: #d9d0bc;
+
+  --background: #eaecf8;
+
+  --surface: #ffffff;
+  --surface-soft: #f8f3ea;
+
+  --accent: #56b6c6;
+  --accent-soft: #8acbd0;
+
+  --radius: 14px;
+
+  --shadow: 0 16px 40px rgba(23, 12, 121, 0.08);
+
+  --shadow-soft: 0 8px 24px rgba(23, 12, 121, 0.06);
+
+  --font: 'Poppins', 'Roboto', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  height: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.75);
+}
